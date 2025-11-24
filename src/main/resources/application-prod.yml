@@ -1,0 +1,12 @@
+server:
+  port: 8092
+
+spring:
+  application:
+    name: Barmate-waiter
+  kafka:
+    producer:
+      topic: orders.delivered
+      bootstrap-servers: kafka-broker-0:29092,kafka-broker-1:29093,kafka-broker-2:29094
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer

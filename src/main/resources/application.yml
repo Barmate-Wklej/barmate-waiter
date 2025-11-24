@@ -1,0 +1,14 @@
+server:
+  port: 8092
+
+spring:
+  application:
+    name: Barmate-waiter
+  kafka:
+    producer:
+      topic: orders.delivered
+      bootstrap-servers: localhost:30092,localhost:30093,localhost:30094
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+      properties:
+        schema.registry.url: "http://localhost:30081"
